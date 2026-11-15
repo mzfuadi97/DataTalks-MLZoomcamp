@@ -1,0 +1,44 @@
+project:
+  name: CryptoQuant ML
+  version: 1.0.0
+  random_seed: 42
+
+data:
+  market: spot
+  exchange: binance
+  symbol: BTCUSDT
+  interval: 1h
+  start: "2021-01-01"
+  end: "2025-12-31"
+  source_base_url: https://data.binance.vision
+  raw_dir: data/raw/binance/spot/BTCUSDT/1h
+  clean_path: data/interim/BTCUSDT_1h_clean.parquet
+  processed_path: data/processed/BTCUSDT_1h_features.parquet
+  quality_report_path: data/interim/data_quality_report.json
+
+split:
+  train_end: "2023-12-31 23:59:59"
+  validation_end: "2024-12-31 23:59:59"
+  test_end: "2025-12-31 23:59:59"
+
+target:
+  horizon: 1
+  threshold: 0.0
+
+modeling:
+  selection_metric: f1_up
+  cv_splits: 3
+  search_iterations: 20
+  thresholds: [0.40, 0.45, 0.50, 0.55, 0.60]
+  models:
+    - logistic_regression
+    - random_forest
+    - hist_gradient_boosting
+
+artifact:
+  model_path: models/cryptoquant_model.joblib
+  metadata_path: models/model_metadata.json
+
+trading:
+  fee_rate: 0.001
+  slippage_rate: 0.0005

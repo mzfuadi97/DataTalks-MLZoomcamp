@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cryptoquant-ml"
+version = "1.0.0"
+description = "End-to-end BTCUSDT next-candle direction classifier (ML Zoomcamp midterm)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "pandas==2.3.3",
+    "numpy==1.26.4",
+    "pyarrow==12.0.1",
+    "scikit-learn==1.4.0",
+    "scipy==1.13.1",
+    "joblib==1.3.2",
+    "PyYAML==6.0.2",
+    "requests==2.32.5",
+    "fastapi==0.128.8",
+    "uvicorn[standard]==0.39.0",
+    "pydantic==2.7.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "matplotlib==3.5.2",
+    "seaborn==0.11.2",
+    "pytest==7.1.2",
+    "httpx==0.27.2",
+    "notebook==7.2.2",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q"
